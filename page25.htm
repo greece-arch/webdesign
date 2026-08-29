@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaStack - Architecting the Next Era of Web Apps</title>
+    
+    <!-- 引入 Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入 Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --nova-blue: #0d6efd;
+            --nova-dark: #111418;
+            --nova-footer: #1a1d21;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: #333;
+        }
+
+        /* 導航欄樣式 */
+        .navbar {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .navbar-brand img {
+            height: 32px;
+        }
+        .nav-link {
+            color: #555 !important;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+        .btn-get-started {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 6px 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Hero 輪播圖樣式 */
+        .carousel-item {
+            height: 80vh;
+            min-height: 500px;
+            background: #000;
+        }
+        .carousel-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.5; /* 讓背景變暗，文字更清晰 */
+        }
+        .carousel-caption {
+            bottom: 25%;
+            z-index: 10;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        .hero-text {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #ccc;
+        }
+        .carousel-indicators [data-bs-target] {
+            width: 40px;
+            height: 3px;
+        }
+
+        /* 區塊標題樣式 */
+        .section-label {
+            color: var(--nova-blue);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .section-title {
+            font-weight: 800;
+            margin-bottom: 3rem;
+        }
+
+        /* 卡片樣式 */
+        .card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card-img-top {
+            height: 180px;
+            object-fit: cover;
+            background-color: #000;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+        .card-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .card-text {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 頁腳樣式 */
+        footer {
+            background-color: var(--nova-footer);
+            color: #999;
+            padding: 80px 0 30px;
+        }
+        footer h6 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        footer ul li {
+            margin-bottom: 0.8rem;
+        }
+        footer ul li a {
+            color: #999;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        footer ul li a:hover {
+            color: #fff;
+        }
+        .footer-logo {
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .social-links a {
+            color: #999;
+            font-size: 1.2rem;
+            margin-left: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 導航欄 (Navigation Bar) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <!-- 左側 Logo -->
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-box-seam-fill text-primary me-2"></i>NovaStack
+            </a>
+            
+            <!-- 手機版切換按鈕 -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- 右側連結 -->
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Case Studies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn btn-get-started" href="#">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero 輪播圖 (Carousel) -->
+    <header id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="carousel-bg"></div>
+                <div class="carousel-caption container text-center">
+                    <h1 class="hero-title">Architecting the Next Era of Web Apps</h1>
+                    <p class="hero-text">Streamline your infrastructure with the ultimate component stack. High performance, zero-friction deployments.</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="#" class="btn btn-primary px-4 py-2 fw-bold">Explore Features</a>
+                        <a href="#" class="btn btn-light px-4 py-2 fw-bold">Watch Demo</a>
+                    </div>
+                </div>
+            </div>
+            <!-- 可以增加更多 carousel-item -->
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </header>
+
+    <main class="container py-5">
+        <!-- 3. 第一區塊：3 張卡片 (Core Infrastructure) -->
+        <section class="py-5">
+            <span class="section-label">Core Infrastructure</span>
+            <h2 class="section-title">Engineered for modern production</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800" class="card-img-top" alt="Real-time Metrics">
+                        <div class="card-body">
+                            <h5 class="card-title">Real-time Metrics</h5>
+                            <p class="card-text">Monitor server health, connection latency, and request-response cycles directly inside your custom cloud console.</p>
+                            <a href="#" class="btn btn-primary w-100 fw-bold">Launch Console</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800" class="card-img-top" alt="Global CDN Edge">
+                        <div class="card-body">
+                            <h5 class="card-title">Global CDN Edge</h5>
+                            <p class="card-text">Deliver asset packets within milliseconds to worldwide endpoints through our automated caching networks.</p>
+                            <a href="#" class="btn btn-primary w-100 fw-bold">View Coverage Map</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800" class="card-img-top" alt="Security Shield">
+                        <div class="card-body">
+                            <h5 class="card-title">Security Shield</h5>
+                            <p class="card-text">Protect internal routing databases and OAuth workflows from threats using enterprise-grade zero trust tokens.</p>
+                            <a href="#" class="btn btn-primary w-100 fw-bold">Review Compliance</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 第二區塊：4 張卡片 (Operational Ecosystem) -->
+        <section class="py-5 mt-5">
+            <span class="section-label">Operational Ecosystem</span>
+            <h2 class="section-title">Expandable cloud extensions</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800" class="card-img-top" alt="Team Workspaces">
+                        <div class="card-body">
+                            <h5 class="card-title">Team Workspaces</h5>
+                            <p class="card-text">Coordinate development with collaborative dashboards, shared API keys, and custom role permissions.</p>
+                            <a href="#" class="btn btn-primary w-100 fw-bold">Create Workspace</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1618401471353-b98aade bc24?q=80&w=800" class="card-img-top" alt="CI/CD Integration">
+                        <div class="card-body">
+                            <h5 class="card-title">CI/CD Integration</h5>
+                            <p class="card-text">Deploy automatically on git push. Native integrations for GitHub, GitLab, and custom local servers.</p>
+                            <a href="#" class="btn btn-primary w-100 fw-bold">Link Repository</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc48?q=80&w=800" class="card-img-top" alt="Storage Buckets">
+                        <div class="card-body">
+                            <h5 class="card-title">Storage Buckets</h5>
+                            <p class="card-text">Store user uploads, document assets, and application logs in high-availability object storage modules.</p>
+                            <a href="#" class="btn btn-primary w-100 fw-bold">Create Bucket</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?q=80&w=800" class="card-img-top" alt="Database Sync">
+                        <div class="card-body">
+                            <h5 class="card-title">Database Sync</h5>
+                            <p class="card-text">Connect relational DB instances or flexible key-value stores with zero-friction automatic scaling policies.</p>
+                            <a href="#" class="btn btn-primary w-100 fw-bold">Configure Database</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 5. 頁腳 (Footer) -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <!-- 第一欄：Logo 與描述 -->
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a class="footer-logo" href="#">
+                        <i class="bi bi-box-seam-fill me-2"></i>NovaStack
+                    </a>
+                    <p class="pe-lg-5">Providing enterprise-grade hosting infrastructure and components optimized for high-performance applications.</p>
+                </div>
+                
+                <!-- 第二欄：Products -->
+                <div class="col-6 col-lg-2">
+                    <h6>Products</h6>
+                    <ul>
+                        <li><a href="#">Cloud Engines</a></li>
+                        <li><a href="#">Global Edge CDN</a></li>
+                        <li><a href="#">Shield Security</a></li>
+                        <li><a href="#">Storage Buckets</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 第三欄：Documentation -->
+                <div class="col-6 col-lg-3">
+                    <h6>Documentation</h6>
+                    <ul>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Deployment Guides</a></li>
+                        <li><a href="#">Security Audits</a></li>
+                        <li><a href="#">Changelogs</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 第四欄：Company -->
+                <div class="col-lg-3">
+                    <h6>Company</h6>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Press Room</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Security Status</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-5 opacity-10">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 small">© 2026 NovaStack Inc. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0 social-links">
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#"><i class="bi bi-github"></i></a>
+                    <a href="#"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入 Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // 原生 JS: 如果需要額外邏輯可以在這裡實作
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('NovaStack Frontend Loaded');
+        });
+    </script>
+</body>
+</html>
+ <p><a href="index.htm">回首頁</a></p>
+</body>
+</html>

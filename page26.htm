@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaStack - Cloud Infrastructure Platform</title>
+    <meta name="description" content="NovaStack 提供企業級雲端代管架構與高效能擴展元件，支援零摩擦部署。" />
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- 自定義手寫 CSS 樣式表 -->
+    <style>
+      :root {
+        --ns-primary: #1d70f5;
+        --ns-primary-hover: #0e5dd9;
+        --ns-primary-active: #094cb5;
+        --ns-dark: #111827;
+        --ns-gray-body: #4b5563;
+        --ns-gray-muted: #6b7280;
+        --ns-border-color: #e5e7eb;
+        --ns-card-bg: #ffffff;
+        --ns-footer-bg: #161c24;
+        --ns-footer-text: #94a3b8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: var(--ns-gray-body);
+        background-color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* 導覽列樣式 */
+      .navbar-novastack {
+        background-color: #ffffff;
+        border-bottom: 1px solid var(--ns-border-color);
+        padding: 0.85rem 0;
+      }
+
+      .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-weight: 800;
+        font-size: 1.35rem;
+        color: var(--ns-dark) !important;
+      }
+
+      .logo-icon {
+        width: 34px;
+        height: 34px;
+        background-color: var(--ns-primary);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 1.1rem;
+        box-shadow: 0 2px 8px rgba(29, 112, 245, 0.35);
+      }
+
+      .nav-link {
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: var(--ns-gray-body) !important;
+        padding: 0.5rem 1rem !important;
+        transition: color 0.15s ease-in-out;
+      }
+
+      .nav-link:hover, .nav-link.active {
+        color: var(--ns-dark) !important;
+      }
+
+      .btn-get-started {
+        border: 1.5px solid var(--ns-primary);
+        color: var(--ns-primary);
+        background-color: #ffffff;
+        font-weight: 600;
+        font-size: 0.925rem;
+        padding: 0.45rem 1.25rem;
+        border-radius: 6px;
+        transition: all 0.2s ease-in-out;
+      }
+
+      .btn-get-started:hover {
+        background-color: var(--ns-primary);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(29, 112, 245, 0.25);
+      }
+
+      /* Hero 輪播主視覺區塊 */
+      .hero-carousel-section {
+        position: relative;
+        background-color: #0f172a;
+        overflow: hidden;
+      }
+
+      .hero-slide {
+        min-height: 520px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.62) 0%, rgba(15, 23, 42, 0.8) 100%);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 860px;
+        text-align: center;
+        padding: 4rem 1.5rem;
+      }
+
+      .hero-title {
+        font-weight: 800;
+        font-size: 3.15rem;
+        line-height: 1.15;
+        color: #ffffff;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.25rem;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      }
+
+      .hero-subtitle {
+        font-size: 1.125rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.88);
+        max-width: 680px;
+        margin: 0 auto 2rem auto;
+      }
+
+      .hero-btn-group {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary-custom {
+        background-color: var(--ns-primary);
+        border: 1px solid var(--ns-primary);
+        color: #ffffff;
+        font-weight: 600;
+        padding: 0.65rem 1.5rem;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+      }
+
+      .btn-primary-custom:hover {
+        background-color: var(--ns-primary-hover);
+        color: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba(29, 112, 245, 0.4);
+      }
+
+      .btn-white-custom {
+        background-color: #ffffff;
+        border: 1px solid #ffffff;
+        color: var(--ns-dark);
+        font-weight: 600;
+        padding: 0.65rem 1.5rem;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+      }
+
+      .btn-white-custom:hover {
+        background-color: #f3f4f6;
+        color: var(--ns-dark);
+        transform: translateY(-1px);
+      }
+
+      .carousel-nav-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.2s ease;
+      }
+
+      .carousel-indicators [data-bs-target] {
+        width: 24px;
+        height: 4px;
+        border-radius: 2px;
+        border: none;
+        background-color: rgba(255, 255, 255, 0.4);
+      }
+
+      .carousel-indicators .active {
+        width: 36px;
+        background-color: #ffffff;
+      }
+
+      /* 內容區塊與卡片 */
+      .section-space { padding: 4.5rem 0 3rem 0; }
+      .section-space-bottom { padding: 1.5rem 0 5.5rem 0; }
+
+      .section-kicker {
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: var(--ns-primary);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 0.45rem;
+      }
+
+      .section-heading {
+        font-size: 2.15rem;
+        font-weight: 800;
+        color: var(--ns-dark);
+        letter-spacing: -0.03em;
+        margin-bottom: 2.25rem;
+      }
+
+      .ns-card {
+        background-color: var(--ns-card-bg);
+        border: 1px solid var(--ns-border-color);
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .ns-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.08);
+      }
+
+      .ns-card-img-3col {
+        height: 205px;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      .ns-card-img-4col {
+        height: 175px;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      .ns-card-body {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+
+      .ns-card-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--ns-dark);
+        margin-bottom: 0.5rem;
+      }
+
+      .ns-card-desc {
+        font-size: 0.925rem;
+        line-height: 1.55;
+        color: var(--ns-gray-muted);
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+      }
+
+      .ns-card-btn {
+        width: 100%;
+        background-color: var(--ns-primary);
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+        border-radius: 6px;
+        border: none;
+        transition: all 0.2s ease-in-out;
+      }
+
+      .ns-card-btn:hover {
+        background-color: var(--ns-primary-hover);
+        box-shadow: 0 4px 12px rgba(29, 112, 245, 0.3);
+      }
+
+      /* 頁尾樣式 */
+      .site-footer {
+        background-color: var(--ns-footer-bg);
+        color: var(--ns-footer-text);
+        padding-top: 4.5rem;
+        padding-bottom: 2.25rem;
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-weight: 800;
+        font-size: 1.35rem;
+        color: #ffffff !important;
+        margin-bottom: 1.15rem;
+        text-decoration: none;
+      }
+
+      .footer-title {
+        color: #ffffff;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 1.25rem;
+      }
+
+      .footer-nav { list-style: none; padding: 0; margin: 0; }
+      .footer-nav li { margin-bottom: 0.65rem; }
+      .footer-nav a { color: var(--ns-footer-text); text-decoration: none; font-size: 0.925rem; transition: color 0.15s ease; }
+      .footer-nav a:hover { color: #ffffff; }
+
+      .footer-divider {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin: 3.5rem 0 1.75rem 0;
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.875rem;
+      }
+
+      .footer-social-links { display: flex; gap: 1.25rem; }
+      .footer-social-links a { color: var(--ns-footer-text); font-size: 1.15rem; }
+      .footer-social-links a:hover { color: #ffffff; }
+
+      /* 響應式調整 */
+      @media (max-width: 991.98px) {
+        .hero-title { font-size: 2.35rem; }
+        .hero-slide { min-height: 480px; }
+      }
+      @media (max-width: 767.98px) {
+        .hero-title { font-size: 1.85rem; }
+        .hero-subtitle { font-size: 0.98rem; }
+        .hero-slide { min-height: 440px; }
+        .carousel-control-prev, .carousel-control-next { display: none; }
+        .footer-bottom { flex-direction: column; align-items: flex-start; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- 導覽列 -->
+    <nav class="navbar navbar-expand-lg navbar-novastack sticky-top" id="mainNavbar">
+      <div class="container">
+        <a class="navbar-brand" href="#home" id="brandLogo">
+          <span class="logo-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+          <span>NovaStack</span>
+        </a>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-label="切換導覽列">
+          <i class="bi bi-list fs-2 text-dark"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#core-infrastructure">Features</a></li>
+            <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+            <li class="nav-item"><a class="nav-link" href="#case-studies">Case Studies</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+          <div class="d-flex mt-3 mt-lg-0">
+            <button class="btn btn-get-started" type="button" id="btnGetStarted">Get Started</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 主視覺輪播 -->
+    <header class="hero-carousel-section" id="home">
+      <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6000">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="hero-slide" style="background-image: url('/images/hero_cityscape.jpg');">
+              <div class="hero-overlay"></div>
+              <div class="hero-content">
+                <h1 class="hero-title">Architecting the Next Era of Web Apps</h1>
+                <p class="hero-subtitle">
+                  Streamline your infrastructure with the ultimate component stack. High performance, zero-friction deployments.
+                </p>
+                <div class="hero-btn-group">
+                  <a href="#core-infrastructure" class="btn btn-primary-custom">Explore Features</a>
+                  <button type="button" class="btn btn-white-custom" id="btnWatchDemo">Watch Demo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="hero-slide" style="background-image: url('/images/cdn_world_map.jpg');">
+              <div class="hero-overlay"></div>
+              <div class="hero-content">
+                <h1 class="hero-title">Global Cloud Acceleration & Security</h1>
+                <p class="hero-subtitle">
+                  Deploy edge workers and low-latency databases across 300+ edge points with automated global synchronization.
+                </p>
+                <div class="hero-btn-group">
+                  <button type="button" class="btn btn-primary-custom" data-action="quick-deploy">Deploy Instantly</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="上一張">
+          <span class="carousel-nav-btn"><i class="bi bi-chevron-left fs-5"></i></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="下一張">
+          <span class="carousel-nav-btn"><i class="bi bi-chevron-right fs-5"></i></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 第一區塊：CORE INFRASTRUCTURE (3 欄) -->
+    <section class="section-space" id="core-infrastructure">
+      <div class="container">
+        <div class="text-start">
+          <div class="section-kicker">CORE INFRASTRUCTURE</div>
+          <h2 class="section-heading">Engineered for modern production</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <article class="ns-card">
+              <img src="/images/metric_dashboard.jpg" alt="Real-time Metrics" class="ns-card-img-3col">
+              <div class="ns-card-body">
+                <h3 class="ns-card-title">Real-time Metrics</h3>
+                <p class="ns-card-desc">Monitor server health, connection latency, and request-response cycles directly inside your custom cloud console.</p>
+                <button type="button" class="ns-card-btn" data-feature="Real-time Metrics">Launch Console</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-4">
+            <article class="ns-card">
+              <img src="/images/cdn_world_map.jpg" alt="Global CDN Edge" class="ns-card-img-3col">
+              <div class="ns-card-body">
+                <h3 class="ns-card-title">Global CDN Edge</h3>
+                <p class="ns-card-desc">Deliver asset packets within milliseconds to worldwide endpoints through our automated caching networks.</p>
+                <button type="button" class="ns-card-btn" data-feature="Global CDN Edge">View Coverage Map</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-4">
+            <article class="ns-card">
+              <img src="/images/security_shield.jpg" alt="Security Shield" class="ns-card-img-3col">
+              <div class="ns-card-body">
+                <h3 class="ns-card-title">Security Shield</h3>
+                <p class="ns-card-desc">Protect internal routing databases and OAuth workflows from threats using enterprise-grade zero trust tokens.</p>
+                <button type="button" class="ns-card-btn" data-feature="Security Shield">Review Compliance</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二區塊：OPERATIONAL ECOSYSTEM (4 欄) -->
+    <section class="section-space-bottom" id="operational-ecosystem">
+      <div class="container">
+        <div class="text-start">
+          <div class="section-kicker">OPERATIONAL ECOSYSTEM</div>
+          <h2 class="section-heading">Expandable cloud extensions</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="ns-card">
+              <img src="/images/workspace_desk.jpg" alt="Team Workspaces" class="ns-card-img-4col">
+              <div class="ns-card-body">
+                <h3 class="ns-card-title">Team Workspaces</h3>
+                <p class="ns-card-desc">Coordinate development with collaborative dashboards, shared API keys, and custom role permissions.</p>
+                <button type="button" class="ns-card-btn" data-feature="Team Workspaces">Create Workspace</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="ns-card">
+              <img src="/images/cicd_pipeline.jpg" alt="CI/CD Integration" class="ns-card-img-4col">
+              <div class="ns-card-body">
+                <h3 class="ns-card-title">CI/CD Integration</h3>
+                <p class="ns-card-desc">Deploy automatically on git push. Native integrations for GitHub, GitLab, and custom local servers.</p>
+                <button type="button" class="ns-card-btn" data-feature="CI/CD Integration">Link Repository</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="ns-card">
+              <img src="/images/storage_cubes.jpg" alt="Storage Buckets" class="ns-card-img-4col">
+              <div class="ns-card-body">
+                <h3 class="ns-card-title">Storage Buckets</h3>
+                <p class="ns-card-desc">Store user uploads, document assets, and application logs in high-availability object storage modules.</p>
+                <button type="button" class="ns-card-btn" data-feature="Storage Buckets">Create Bucket</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="ns-card">
+              <img src="/images/database_servers.jpg" alt="Database Sync" class="ns-card-img-4col">
+              <div class="ns-card-body">
+                <h3 class="ns-card-title">Database Sync</h3>
+                <p class="ns-card-desc">Connect relational DB instances or flexible key-value stores with zero-friction automatic scaling policies.</p>
+                <button type="button" class="ns-card-btn" data-feature="Database Sync">Configure Database</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-lg-5 mb-3 mb-lg-0">
+            <a class="footer-brand" href="#home">
+              <span class="logo-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+              <span>NovaStack</span>
+            </a>
+            <p class="footer-desc">Providing enterprise-grade hosting infrastructure and components optimized for high-performance applications.</p>
+          </div>
+          <div class="col-12 col-lg-7">
+            <div class="row g-4">
+              <div class="col-6 col-sm-4">
+                <h4 class="footer-title">PRODUCTS</h4>
+                <ul class="footer-nav">
+                  <li><a href="#core-infrastructure">Cloud Engines</a></li>
+                  <li><a href="#core-infrastructure">Global Edge CDN</a></li>
+                  <li><a href="#core-infrastructure">Shield Security</a></li>
+                  <li><a href="#operational-ecosystem">Storage Buckets</a></li>
+                </ul>
+              </div>
+              <div class="col-6 col-sm-4">
+                <h4 class="footer-title">DOCUMENTATION</h4>
+                <ul class="footer-nav">
+                  <li><a href="javascript:void(0)">API Reference</a></li>
+                  <li><a href="javascript:void(0)">Deployment Guides</a></li>
+                  <li><a href="javascript:void(0)">Security Audits</a></li>
+                  <li><a href="javascript:void(0)">Changelogs</a></li>
+                </ul>
+              </div>
+              <div class="col-6 col-sm-4">
+                <h4 class="footer-title">COMPANY</h4>
+                <ul class="footer-nav">
+                  <li><a href="javascript:void(0)">About Us</a></li>
+                  <li><a href="javascript:void(0)">Press Room</a></li>
+                  <li><a href="javascript:void(0)">Careers</a></li>
+                  <li><a href="javascript:void(0)">Security Status</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+          <div>&copy; 2026 NovaStack Inc. All rights reserved.</div>
+          <div class="footer-social-links">
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 原生 JavaScript (Vanilla JS ES6+) 互動 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // 行動版導覽列點選後自動收合
+        const navbarCollapseEl = document.getElementById('navbarContent');
+        const bsCollapse = new bootstrap.Collapse(navbarCollapseEl, { toggle: false });
+        
+        document.querySelectorAll('.nav-link').forEach((navLink) => {
+          navLink.addEventListener('click', () => {
+            document.querySelectorAll('.nav-link').forEach((l) => l.classList.remove('active'));
+            navLink.classList.add('active');
+            if (window.innerWidth < 992 && navbarCollapseEl.classList.contains('show')) {
+              bsCollapse.hide();
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
+ <p><a href="index.htm">回首頁</a></p>
+</body>
+</html>
